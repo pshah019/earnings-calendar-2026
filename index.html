@@ -79,6 +79,10 @@ footer{color:var(--muted);font-size:12px;max-width:1180px;margin:36px auto 0;pad
 .rc{font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .rc.beat{color:#34d399;border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.08)}
 .rc.miss{color:#f87171;border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.08)}
+.rc b{font-weight:600;color:inherit}.rc i{font-style:normal;opacity:.7;font-weight:400}
+.rc{font-weight:500;color:#aab6d3}
+.rc.beat{color:#86d9b4;border-color:rgba(52,211,153,.22);background:rgba(52,211,153,.07)}
+.rc.miss{color:#f0a3a3;border-color:rgba(248,113,113,.22);background:rgba(248,113,113,.07)}
 .rc.wait{font-weight:500;font-style:italic}
 .mest{font-size:10px;color:var(--muted)}.mest b{color:#c9d4f2;font-weight:600}
 .dv-back{position:fixed;inset:0;background:rgba(3,6,14,.55);backdrop-filter:blur(2px);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -160,14 +164,17 @@ const HISTRAW="BZ~CNY~4Q25,1.9,1.9,2078.5,2025-12-31|1Q26,1.79,1.87,2068.8,2026-
 const RPTRAW="BZ~1842827~~0;DE~315189/000110465926131741/de-ex99d1.htm~2026-11-25~1;GDS~1526125~~0;PUK~1116578~~0;NNE~1923891/000149315226054842/ex99-1.htm~2026-12-01~1;CPRT~900075/000119312526482831/cprt-ex99_1.htm~2026-12-01~1;CRDO~1807794/000162828026076473/credoq22027ex-991.htm~2026-12-01~1;GTLB~1653482/000162828026076476/gitlab-ex99120261031fy27.htm~2026-12-01~1;MRVL~1835632/000110465926133339/tm2630963d1_ex99-1.htm~2026-12-01~1;NIO~1736541/000110465926133029/tm2630826d1_ex99-1.htm~2026-12-01~1;NTAP~1002047/000119312526483686/ntap-ex99_1.htm~2026-12-01~1;OKTA~1660134/000166013426000086/okta-10312026_ex991.htm~2026-12-01~1;TCOM~1269238/000119312526484299/d148835dex991.htm~2026-12-02~1;AEO~919012/000119312526485200/aeo-ex99_1.htm~2026-12-02~1;CRM~1108524/000110852426000258/crm-20261202.htm~2026-12-02~1;DSGX~1050140~~0;FIVE~1177609/000117760926000083/five-20261202.htm~2026-12-02~1;M~794367/000162828026076604/n-20261202.htm~2026-12-02~1;SNOW~1640147/000164014726000046/snow-20261202.htm~2026-12-02~1;VFS~1913510/000118518526005719/vfsex99-1.htm~2026-12-02~1;AI~1577526/000157752626000186/ex991-fy27xq2earnings.htm~2026-12-02~1";
 const HIST={};HISTRAW.split(";").forEach(function(s){var p=s.split("~");if(!p[0])return;HIST[p[0]]={cur:p[1]||"USD",q:(p[2]||"").split("|").filter(Boolean).map(function(x){var a=x.split(",");var n=function(v){return v===undefined||v===""?null:+v;};return{q:a[0],ee:n(a[1]),ea:n(a[2]),ra:n(a[3]),end:a[4]||""};})};});
 const RPT={};RPTRAW.split(";").forEach(function(s){var p=s.split("~");if(p[0])RPT[p[0]]={path:p[1],d:p[2],rel:p[3]==="1"};});
+function qKey(q){return q?(+q.slice(2))*10+(+q.charAt(0)):0;}
+function revEst(t,x){var f=FIN[t];if(!f||!x)return null;if(f.q===x.q)return f.lre!=null?f.lre:null;if(qKey(f.q)<qKey(x.q))return f.nre!=null?f.nre:null;return null;}
 function qLab(q){return "Q"+q.charAt(0)+"’"+q.slice(2);}
 function freshQ(t,d){var h=HIST[t];if(!h)return null;var qs=h.q.filter(function(x){return x.ea!=null;});var x=qs[qs.length-1];if(!x||!x.end)return null;var gap=(parseD(d)-parseD(x.end))/864e5;return gap>=0&&gap<=100?x:null;}
 function finMini(t,d){var f=FIN[t];
  if(d<=TODAY){var x=freshQ(t,d);
   if(!x){return '<div class="mini"><span class="rc wait">'+(d===TODAY?'Results pending':'Results not in yet')+'</span></div>';}
-  var c=[];if(x.ee!=null)c.push('<span class="rc '+(x.ea>=x.ee?'beat':'miss')+'">EPS '+(x.ea>=x.ee?'beat':'miss')+'</span>');else c.push('<span class="rc">EPS '+finEps(x.ea)+'</span>');
-  var re=(f&&f.q===x.q&&f.lre!=null)?f.lre:null;
-  if(x.ra!=null){if(re!=null)c.push('<span class="rc '+(x.ra>=re?'beat':'miss')+'">Rev '+(x.ra>=re?'beat':'miss')+'</span>');else c.push('<span class="rc">Rev '+finRev(x.ra,HIST[t].cur)+'</span>');}
+  var c=[];
+  c.push(x.ee!=null?'<span class="rc '+(x.ea>=x.ee?'beat':'miss')+'">EPS <b>'+finEps(x.ea)+'</b> <i>vs '+finEps(x.ee)+'e</i></span>':'<span class="rc">EPS <b>'+finEps(x.ea)+'</b></span>');
+  var re=revEst(t,x),cu=HIST[t].cur;
+  if(x.ra!=null)c.push(re!=null?'<span class="rc '+(x.ra>=re?'beat':'miss')+'">Rev <b>'+finRev(x.ra,cu)+'</b> <i>vs '+finRev(re,cu)+'e</i></span>':'<span class="rc">Rev <b>'+finRev(x.ra,cu)+'</b></span>');
   return '<div class="mini">'+c.join('')+'</div>';}
  if(!f||(f.nee==null&&f.nre==null))return "";
  var a=[];if(f.nee!=null)a.push('EPS <b>'+finEps(f.nee)+'</b>');var nr=finRev(f.nre,f.cur);if(nr)a.push('Rev <b>'+nr+'</b>');
@@ -176,7 +183,7 @@ function pct(a,e){if(a==null||e==null||e===0)return '';var p=(a-e)/Math.abs(e)*1
 function openDetail(t,d){var e=EARNINGS.find(function(r){return r.ticker===t&&r.d===d;})||{name:t,ticker:t,time:'',d:d};var f=FIN[t]||{},h=HIST[t],dt=parseD(d);
  var html='<button class="dv-x" aria-label="Close">✕</button><div class="dv-hd"><img src="'+LOGO(t)+'" alt="" onerror="this.style.opacity=0"><div><div class="dv-nm">'+e.name+'</div><div class="dv-sub">'+t+' · '+DOW[dt.getDay()]+' '+MONTHS[dt.getMonth()].slice(0,3)+' '+dt.getDate()+(e.time?' · '+(e.time==='AMC'?'After close':'Pre-market'):'')+(e.status==='confirmed'?' · confirmed':'')+'</div></div></div>';
  var x=d<=TODAY?freshQ(t,d):null;
- var lq=x?{q:x.q,ea:x.ea,ee:x.ee,ra:x.ra,re:(f.q===x.q?f.lre:null),cur:h.cur}:(f.q?{q:f.q,ea:f.lea,ee:f.lee,ra:f.lra,re:f.lre,cur:f.cur}:null);
+ var lq=x?{q:x.q,ea:x.ea,ee:x.ee,ra:x.ra,re:revEst(t,x),cur:h.cur}:(f.q?{q:f.q,ea:f.lea,ee:f.lee,ra:f.lra,re:f.lre,cur:f.cur}:null);
  if(d<=TODAY&&!x)html+='<div class="dv-h">This report</div><div class="dv-sub">Results aren’t posted yet — they’ll fill in after the next daily update.</div>';
  if(lq&&(lq.ea!=null||lq.ra!=null)){html+='<div class="dv-h">'+(x?'Just reported · ':'Last reported · ')+qLab(lq.q)+'</div><div class="dv-tiles">';
   html+='<div class="dv-tile"><div class="k">EPS</div><div class="v">'+(lq.ea!=null?finEps(lq.ea):'—')+'</div><div class="e">'+(lq.ee!=null?'est '+finEps(lq.ee)+' '+(lq.ea!=null?'<b class="'+(lq.ea>=lq.ee?'beat':'miss')+'">'+(lq.ea>=lq.ee?'beat':'miss')+'</b>':''):'no estimate')+'</div></div>';
