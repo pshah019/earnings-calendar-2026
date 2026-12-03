@@ -30,6 +30,20 @@ h1{font-size:27px;margin:0 0 6px;letter-spacing:-.4px;font-weight:750}
 .monthnav{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 4px;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg),var(--bg) 70%,transparent);padding:10px 0}
 .monthnav a{font-size:12.5px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px;background:var(--panel)}
 .monthnav a:hover{color:var(--ink);border-color:var(--accent)}
+.monthnav a.n10{color:var(--ink);border-color:var(--accent);font-weight:600}
+.monthnav a.n10.on{background:var(--accent);color:#fff}
+.n10head{margin-top:26px}.n10head h2{font-size:20px;margin:0 0 4px}.n10head .cnt{font-size:13px;color:var(--muted);font-weight:400;margin-left:6px}.n10sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.n10grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.n10day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 10px 6px}
+.n10day.today{border-color:var(--accent)}
+.n10dh{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin-bottom:4px}.n10dh .n10c{margin-left:auto;font-weight:400;font-size:12px;color:var(--muted)}.n10dh .today-tag{margin:0}
+.n10lab{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 0 3px}
+.n10row{display:flex;align-items:center;gap:6px;padding:4px;border-radius:7px;text-decoration:none;color:var(--ink);font-size:12.5px;min-width:0}
+.n10row:hover{background:rgba(255,255,255,.06)}
+.n10row img{width:18px;height:18px;border-radius:4px;background:#fff;object-fit:contain;flex:none}
+.n10row b,.n10row .conf{flex:none}
+.n10nm{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.n10est{flex:none;font-size:11px;color:var(--muted)}
 .month{margin-top:30px}
 .month h2{font-size:18px;margin:0 0 2px;font-weight:700;letter-spacing:-.2px;display:flex;align-items:baseline;gap:10px}
 .month h2 .cnt{font-size:12.5px;color:var(--muted);font-weight:500}
@@ -918,6 +932,27 @@ function initials(name){const c=name.replace(/[^A-Za-z0-9 &]/g,'').split(/\s+/).
 function parseD(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
 const state={q:"",time:"all",idx:"all"};
 
+function n10Days(){var out=[],n=new Date();for(var i=0;i<10;i++){var x=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);out.push(x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"));}return out;}
+function renderN10(rows){
+ var days=n10Days(),set={};days.forEach(function(d){set[d]=[];});
+ rows.forEach(function(e){if(set[e.d])set[e.d].push(e);});
+ var act=days.filter(function(d){return set[d].length;});
+ var tot=act.reduce(function(a,d){return a+set[d].length;},0);
+ var f=parseD(days[0]),l=parseD(days[9]);
+ var head='<div class="n10head"><h2>Next 10 days <span class="cnt">'+tot+' reports · '+MONTHS[f.getMonth()].slice(0,3)+' '+f.getDate()+' – '+MONTHS[l.getMonth()].slice(0,3)+' '+l.getDate()+'</span></h2><div class="n10sub">Snapshot of every report coming up (estimates shown are consensus). Tap a company to jump to its full card.</div></div>';
+ if(!act.length)return head+'<div class="empty">No earnings in the next 10 days match your filters.</div>';
+ var grid=act.map(function(d){
+  var dt=parseD(d),list=set[d].slice().sort(function(a,b){return a.name.localeCompare(b.name);});
+  var sec=function(tm,label){var L=list.filter(function(e){return e.time===tm;});if(!L.length)return '';
+   return '<div class="n10sec"><div class="n10lab">'+label+' · '+L.length+'</div>'+L.map(function(e){
+    var fi=FIN[e.ticker],est='';
+    if(fi&&d>TODAY){var p=[];if(fi.nee!=null)p.push('EPS '+finEps(fi.nee)+'e');var r=finRev(fi.nre,fi.cur);if(r)p.push(r+'e');est=p.join(' · ');}
+    return '<a class="n10row" href="#d-'+d+'" data-d="'+d+'" title="'+e.name.replace(/"/g,'')+'"><img src="'+LOGO(e.ticker)+'" alt="" loading="lazy" onerror="this.style.opacity=0"><b>'+e.ticker+'</b>'+(e.status==='confirmed'?'<span class="conf"></span>':'')+'<span class="n10nm">'+e.name+'</span>'+(est?'<span class="n10est">'+est+'</span>':'')+'</a>';
+   }).join('')+'</div>';};
+  return '<div class="n10day'+(d===TODAY?' today':'')+'"><div class="n10dh"><span>'+DOW[dt.getDay()]+' '+MONTHS[dt.getMonth()].slice(0,3)+' '+dt.getDate()+'</span>'+(d===TODAY?'<span class="today-tag">TODAY</span>':'')+'<span class="n10c">'+list.length+' cos.</span></div>'+sec('BMO','Pre-market')+sec('AMC','After close')+'</div>';
+ }).join('');
+ return head+'<div class="n10grid">'+grid+'</div>';
+}
 function render(){
 const cal=document.getElementById('cal');
 const q=state.q.trim().toLowerCase();
@@ -932,7 +967,9 @@ if(!rows.length){cal.innerHTML='<div class="empty">No earnings match your filter
 const byMonth={};
 rows.forEach(e=>{const dt=parseD(e.d);const mk=`${dt.getFullYear()}-${dt.getMonth()}`;(byMonth[mk]=byMonth[mk]||{});(byMonth[mk][e.d]=byMonth[mk][e.d]||[]).push(e);});
 const mks=Object.keys(byMonth).sort((a,b)=>{const[ya,ma]=a.split('-').map(Number);const[yb,mb]=b.split('-').map(Number);return ya-yb||ma-mb;});
-document.getElementById('monthnav').innerHTML=mks.map(mk=>{const[y,m]=mk.split('-').map(Number);const n=Object.values(byMonth[mk]).reduce((a,d)=>a+d.length,0);return `<a href="#m-${mk}">${MONTHS[m].slice(0,3)} <span style="opacity:.6">${n}</span></a>`;}).join('');
+var __n10=n10Days(),__n10c=rows.filter(function(e){return __n10.indexOf(e.d)>-1;}).length;
+document.getElementById('monthnav').innerHTML='<a href="#" id="n10btn" class="n10'+(state.view==='n10'?' on':'')+'">Next 10 days <span style="opacity:.6">'+__n10c+'</span></a>'+mks.map(mk=>{const[y,m]=mk.split('-').map(Number);const n=Object.values(byMonth[mk]).reduce((a,d)=>a+d.length,0);return `<a href="#m-${mk}">${MONTHS[m].slice(0,3)} <span style="opacity:.6">${n}</span></a>`;}).join('');
+if(state.view==='n10'){cal.innerHTML=renderN10(rows);return;}
 cal.innerHTML=mks.map(mk=>{
 const[y,m]=mk.split('-').map(Number);
 const days=Object.keys(byMonth[mk]).sort();
@@ -954,6 +991,10 @@ return `<div class="day${d<TODAY?' past':' upcoming'}" id="d-${d}"><div class="d
 return `<section class="month" id="m-${mk}"><h2>${MONTHS[m]} ${y} <span class="cnt">${total} reports</span></h2><div class="mline"></div>${dayHtml}</section>`;
 }).join('');
 }
+document.getElementById('monthnav').addEventListener('click',function(ev){var a=ev.target.closest('a');if(!a)return;
+ if(a.id==='n10btn'){ev.preventDefault();state.view=state.view==='n10'?'cal':'n10';render();var mn=document.getElementById('monthnav');window.scrollTo({top:Math.max(0,mn.getBoundingClientRect().top+window.scrollY-60)});return;}
+ if(state.view==='n10'){ev.preventDefault();state.view='cal';render();var el=document.querySelector(a.getAttribute('href'));if(el){el.scrollIntoView();window.scrollBy(0,-60);}}});
+document.getElementById('cal').addEventListener('click',function(ev){var a=ev.target.closest('.n10row');if(!a)return;ev.preventDefault();state.view='cal';render();var el=document.getElementById('d-'+a.getAttribute('data-d'));if(el){el.scrollIntoView();window.scrollBy(0,-60);}});
 window.addEventListener('load',function(){var el=document.querySelector('.day.upcoming');if(el&&!location.hash)window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-12);});
 document.getElementById('sectorLegend').innerHTML=Object.entries(SECTOR_COLOR).map(([s,c])=>`<span class="it"><span class="dot" style="background:${c}"></span>${s}</span>`).join('');
 document.getElementById('q').addEventListener('input',e=>{state.q=e.target.value;render();});
