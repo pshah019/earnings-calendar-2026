@@ -115,6 +115,16 @@ footer{color:var(--muted);font-size:12px;max-width:1180px;margin:36px auto 0;pad
 .dv .dv-btn{background:rgba(110,160,255,.1);border:1px solid rgba(110,160,255,.35);color:#9ec1ff;padding:9px 12px;font-size:13px;margin-top:18px}.dv .dv-btn:hover{background:rgba(110,160,255,.18)}
 .dv table.dvq{font-size:12px}.dv table.dvq td.es{color:var(--muted)}.dv table.dvq td .s{font-size:10px;margin-left:4px}
 .embed-n10 .monthnav a:not(#n10btn){display:none}.embed-n10 .monthnav #n10btn{pointer-events:none}
+.embed-n10 header.top,.embed-n10 footer{display:none}
+.embed-n10 body{padding:0;background:#0b0f19}
+.embed-n10 .wrap{padding:12px 14px 14px;max-width:none;margin:0}
+.embed-n10 .n10wrap{margin-top:0}
+.embed-n10 .n10head h2{font-size:15px;margin:0 0 8px}.embed-n10 .n10head .cnt{font-size:12px}.embed-n10 .n10sub{display:none}
+.embed-n10 .n10grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px}
+.embed-n10 .n10d{padding:8px 10px 9px;border-radius:10px}
+.embed-n10 .n10dh{font-size:12px;margin-bottom:6px}
+.embed-n10 .n10l{font-size:9.5px}
+.embed-n10 .n10p{font-size:11px;padding:2px 7px 2px 2px}.embed-n10 .n10p .lg{width:16px;height:16px}
 .day.past{opacity:.72;transition:opacity .15s}.day.past:hover{opacity:1}
 </style>
 </head>
@@ -1011,7 +1021,10 @@ function parseD(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d
 const state={q:"",time:"all",idx:"all"};
 // ?embed=n10 (used by the news hub): open on "Next 10 days" only and hide the month chips. The full site is unchanged.
 const EMBED=(function(){try{return new URLSearchParams(location.search).get("embed")||"";}catch(e){return "";}})();
-if(EMBED==="n10"){state.view="n10";document.documentElement.classList.add("embed-n10");}
+if(EMBED==="n10"){state.view="n10";document.documentElement.classList.add("embed-n10");
+ // tell the hosting page (news hub) how tall the content is so its frame fits; give the detail panel room while it's open
+ (function(){var last=0;function postH(){var c=document.getElementById("cal");if(!c)return;var h=Math.ceil(c.getBoundingClientRect().bottom+window.scrollY)+8;var p=document.getElementById("dv");if(p&&p.classList.contains("on"))h=Math.max(h,700);if(h!==last){last=h;try{parent.postMessage({ecEmbedH:h},"*");}catch(e){}}}setInterval(postH,400);window.addEventListener("load",postH);})();
+}
 
 function n10Days(){var out=[],n=new Date();for(var i=0;i<10;i++){var x=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);out.push(x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"));}return out;}
 function renderN10(rows){
