@@ -130,6 +130,8 @@ header.top{position:sticky;top:0;z-index:30;background:var(--bg);box-shadow:0 0 
 header.top .monthnav{position:static;background:none;margin:12px 0 0;padding:0}
 .day,.month{scroll-margin-top:calc(var(--hh,320px) + 10px)}
 @media (max-width:700px){header.top .sub{display:none}header.top h1{font-size:20px}}
+/* phones/tablets: header scrolls away normally so the calendar has the full screen */
+@media (max-width:820px){header.top{position:static;box-shadow:none;clip-path:none}.day,.month{scroll-margin-top:10px}}
 .day.past{opacity:.72;transition:opacity .15s}.day.past:hover{opacity:1}
 </style>
 </head>
@@ -1098,7 +1100,7 @@ document.getElementById('cal').addEventListener('click',function(ev){var a=ev.ta
 (function(){var b=document.createElement('div');b.id='dvb';b.className='dv-back';var p=document.createElement('aside');p.id='dv';p.className='dv';document.body.appendChild(b);document.body.appendChild(p);b.addEventListener('click',closeDetail);p.addEventListener('click',function(ev){if(ev.target.closest('.dv-x'))closeDetail();});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeDetail();});
 document.getElementById('cal').addEventListener('click',function(ev){var c=ev.target.closest('.card');if(!c||ev.target.closest('a'))return;var tk=c.querySelector('.tk'),day=c.closest('.day');if(!tk||!day)return;openDetail(tk.textContent.trim(),day.id.slice(2));});})();
 // open with today's date right under the frozen header; scroll up for the past week
-function setHH(){var h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');}
+function setHH(){var h=document.querySelector('header.top');if(h)document.documentElement.style.setProperty('--hh',(window.matchMedia('(max-width:820px)').matches?0:h.offsetHeight)+'px');}
 function goToday(){setHH();if(location.hash||state.view==='n10')return;var el=document.querySelector('.day.upcoming');if(!el)return;var hh=(document.querySelector('header.top')||{offsetHeight:0}).offsetHeight;window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-hh-10));}
 window.addEventListener('load',function(){goToday();setTimeout(goToday,350);});
 window.addEventListener('resize',setHH);
