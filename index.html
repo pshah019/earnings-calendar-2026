@@ -114,6 +114,7 @@ footer{color:var(--muted);font-size:12px;max-width:1180px;margin:36px auto 0;pad
 .dv-foot{font-size:10.5px;color:var(--muted);opacity:.75;margin-top:14px;line-height:1.5}
 .dv .dv-btn{background:rgba(110,160,255,.1);border:1px solid rgba(110,160,255,.35);color:#9ec1ff;padding:9px 12px;font-size:13px;margin-top:18px}.dv .dv-btn:hover{background:rgba(110,160,255,.18)}
 .dv table.dvq{font-size:12px}.dv table.dvq td.es{color:var(--muted)}.dv table.dvq td .s{font-size:10px;margin-left:4px}
+.embed-n10 .monthnav a:not(#n10btn){display:none}.embed-n10 .monthnav #n10btn{pointer-events:none}
 .day.past{opacity:.72;transition:opacity .15s}.day.past:hover{opacity:1}
 </style>
 </head>
@@ -1008,6 +1009,9 @@ const SINCE=(function(){var n=new Date();n.setDate(n.getDate()-7);var p=function
 function initials(name){const c=name.replace(/[^A-Za-z0-9 &]/g,'').split(/\s+/).filter(Boolean);if(c.length===1)return c[0].slice(0,2).toUpperCase();return (c[0][0]+c[1][0]).toUpperCase();}
 function parseD(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
 const state={q:"",time:"all",idx:"all"};
+// ?embed=n10 (used by the news hub): open on "Next 10 days" only and hide the month chips. The full site is unchanged.
+const EMBED=(function(){try{return new URLSearchParams(location.search).get("embed")||"";}catch(e){return "";}})();
+if(EMBED==="n10"){state.view="n10";document.documentElement.classList.add("embed-n10");}
 
 function n10Days(){var out=[],n=new Date();for(var i=0;i<10;i++){var x=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);out.push(x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"));}return out;}
 function renderN10(rows){
@@ -1070,7 +1074,7 @@ return `<section class="month" id="m-${mk}"><h2>${MONTHS[m]} ${y} <span class="c
 }).join('');
 }
 document.getElementById('monthnav').addEventListener('click',function(ev){var a=ev.target.closest('a');if(!a)return;
- if(a.id==='n10btn'){ev.preventDefault();state.view=state.view==='n10'?'cal':'n10';render();var mn=document.getElementById('monthnav');window.scrollTo({top:Math.max(0,mn.getBoundingClientRect().top+window.scrollY-60)});return;}
+ if(a.id==='n10btn'){ev.preventDefault();if(EMBED==='n10')return;state.view=state.view==='n10'?'cal':'n10';render();var mn=document.getElementById('monthnav');window.scrollTo({top:Math.max(0,mn.getBoundingClientRect().top+window.scrollY-60)});return;}
  if(state.view==='n10'){ev.preventDefault();state.view='cal';render();var el=document.querySelector(a.getAttribute('href'));if(el){el.scrollIntoView();window.scrollBy(0,-60);}}});
 document.getElementById('cal').addEventListener('click',function(ev){var a=ev.target.closest('.n10p');if(!a)return;ev.preventDefault();openDetail(a.getAttribute('data-t'),a.getAttribute('data-d'));});
 (function(){var b=document.createElement('div');b.id='dvb';b.className='dv-back';var p=document.createElement('aside');p.id='dv';p.className='dv';document.body.appendChild(b);document.body.appendChild(p);b.addEventListener('click',closeDetail);p.addEventListener('click',function(ev){if(ev.target.closest('.dv-x'))closeDetail();});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')closeDetail();});
