@@ -177,7 +177,7 @@ header.top .monthnav{position:static;background:none;margin:12px 0 0;padding:0}
 <main class="wrap" id="cal"></main>
 
 <footer>
-<strong>About the dates.</strong> Generated June 22, 2026 · last refreshed December 7, 2026 (weekly refresh: priority tickers re-verified against provider calendars + IR announcements). Covers all 30 Dow components, the full Nasdaq‑100, and the largest ~460 Nasdaq‑listed companies by market cap, plus large S&amp;P 500 names — 779 companies. 95 of the largest / most‑traded companies now carry their <strong>real published next‑earnings date</strong> looked up individually (green dot where the company has formally announced; otherwise the date a major data provider currently lists). <strong>All remaining companies show projected estimates.</strong> Mega‑cap dates are projected from each company's consistent historical reporting slot; for the broader Nasdaq names, dates are projected from typical sector reporting windows and should be treated as approximate placeholders, not announced dates — always confirm against a company's investor‑relations page before trading. Sector colors for smaller names are inferred and may be approximate. Financials on each card (where available): last reported quarter’s actual EPS and revenue vs consensus estimate (“e”), and consensus estimates for the next report — sourced from Yahoo Finance consensus data and earnings coverage as of October 5, 2026; revenue shown in each company’s reporting currency; green = beat, red = miss. Logos load from a public CDN and fall back to an initials badge where unavailable; logos are trademarks of their respective owners, shown for identification only.
+<strong>About the dates.</strong> Generated June 22, 2026 · last refreshed December 14, 2026 (weekly refresh: priority tickers re-verified against provider calendars + IR announcements). Covers all 30 Dow components, the full Nasdaq‑100, and the largest ~460 Nasdaq‑listed companies by market cap, plus large S&amp;P 500 names — 779 companies. 95 of the largest / most‑traded companies now carry their <strong>real published next‑earnings date</strong> looked up individually (green dot where the company has formally announced; otherwise the date a major data provider currently lists). <strong>All remaining companies show projected estimates.</strong> Mega‑cap dates are projected from each company's consistent historical reporting slot; for the broader Nasdaq names, dates are projected from typical sector reporting windows and should be treated as approximate placeholders, not announced dates — always confirm against a company's investor‑relations page before trading. Sector colors for smaller names are inferred and may be approximate. Financials on each card (where available): last reported quarter’s actual EPS and revenue vs consensus estimate (“e”), and consensus estimates for the next report — sourced from Yahoo Finance consensus data and earnings coverage as of October 5, 2026; revenue shown in each company’s reporting currency; green = beat, red = miss. Logos load from a public CDN and fall back to an initials badge where unavailable; logos are trademarks of their respective owners, shown for identification only.
 </footer>
 
 <script>
@@ -929,9 +929,9 @@ const EARNINGS = [
 {d:"2026-11-18",name:"Bullish",ticker:"BLSH",time:"BMO",status:"confirmed",sector:"Technology",idx:["Other"]},
 {d:"2026-11-18",name:"Home Depot",ticker:"HD",time:"BMO",status:"estimated",sector:"Consumer Disc.",idx:["Dow 30","S&P 500"]},
 {d:"2026-11-18",name:"Lowe's Companies",ticker:"LOW",time:"BMO",status:"confirmed",sector:"Consumer Disc.",idx:["Other"]},
+{d:"2026-11-18",name:"StoneX",ticker:"SNEX",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-11-18",name:"Woodward",ticker:"WWD",time:"AMC",status:"estimated",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-11-18",name:"ZenaTech",ticker:"ZENA",time:"BMO",status:"confirmed",sector:"Technology",idx:["Nasdaq","Other"]},
-{d:"2026-11-18",name:"StoneX",ticker:"SNEX",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-11-19",name:"Arbe Robotics",ticker:"ARBE",time:"BMO",status:"confirmed",sector:"Technology",idx:["Nasdaq","Other"]},
 {d:"2026-11-19",name:"Alibaba Group Holding",ticker:"BABA",time:"BMO",status:"confirmed",sector:"Consumer Disc.",idx:["Other"]},
 {d:"2026-11-19",name:"Bath & Body Works",ticker:"BBWI",time:"BMO",status:"estimated",sector:"Consumer Disc.",idx:["Other"]},
@@ -978,13 +978,13 @@ const EARNINGS = [
 {d:"2026-12-01",name:"Okta",ticker:"OKTA",time:"AMC",status:"estimated",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-12-01",name:"Trip.com",ticker:"TCOM",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-12-02",name:"American Eagle Outfitters",ticker:"AEO",time:"AMC",status:"confirmed",sector:"Consumer Disc.",idx:["Other"]},
+{d:"2026-12-02",name:"C3.ai",ticker:"AI",time:"AMC",status:"confirmed",sector:"Technology",idx:["Other"]},
 {d:"2026-12-02",name:"Salesforce",ticker:"CRM",time:"AMC",status:"confirmed",sector:"Technology",idx:["Dow 30","S&P 500"]},
 {d:"2026-12-02",name:"The Descartes Systems",ticker:"DSGX",time:"AMC",status:"estimated",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-12-02",name:"Five Below",ticker:"FIVE",time:"AMC",status:"estimated",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-12-02",name:"Macy's",ticker:"M",time:"BMO",status:"estimated",sector:"Consumer Disc.",idx:["Other"]},
 {d:"2026-12-02",name:"Snowflake",ticker:"SNOW",time:"AMC",status:"confirmed",sector:"Technology",idx:["S&P 500"]},
 {d:"2026-12-02",name:"VinFast Auto",ticker:"VFS",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq"]},
-{d:"2026-12-02",name:"C3.ai",ticker:"AI",time:"AMC",status:"confirmed",sector:"Technology",idx:["Other"]},
 {d:"2026-12-03",name:"The Cooper Companies",ticker:"COO",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-12-03",name:"Dollar General",ticker:"DG",time:"BMO",status:"confirmed",sector:"Consumer Staples",idx:["Other"]},
 {d:"2026-12-03",name:"DocuSign",ticker:"DOCU",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq"]},
@@ -994,18 +994,18 @@ const EARNINGS = [
 {d:"2026-12-03",name:"SentinelOne",ticker:"S",time:"AMC",status:"estimated",sector:"Technology",idx:["Other"]},
 {d:"2026-12-03",name:"ServiceTitan",ticker:"TTAN",time:"AMC",status:"estimated",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-12-03",name:"Ulta Beauty",ticker:"ULTA",time:"AMC",status:"estimated",sector:"Technology",idx:["Nasdaq"]},
-{d:"2026-12-07",name:"Richtech Robotics",ticker:"RR",time:"AMC",status:"estimated",sector:"Industrials",idx:["Nasdaq","Other"]},
 {d:"2026-12-08",name:"GameStop",ticker:"GME",time:"BMO",status:"estimated",sector:"Consumer Disc.",idx:["Other"]},
+{d:"2026-12-08",name:"lululemon athletica inc.",ticker:"LULU",time:"AMC",status:"confirmed",sector:"Consumer Disc.",idx:["Nasdaq"]},
 {d:"2026-12-08",name:"Synopsys",ticker:"SNPS",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq-100","S&P 500","Nasdaq"]},
 {d:"2026-12-08",name:"THOR Industries",ticker:"THO",time:"BMO",status:"confirmed",sector:"Consumer Disc.",idx:["Other"]},
-{d:"2026-12-08",name:"lululemon athletica inc.",ticker:"LULU",time:"AMC",status:"confirmed",sector:"Consumer Disc.",idx:["Nasdaq"]},
 {d:"2026-12-09",name:"Adobe",ticker:"ADBE",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq-100","S&P 500","Nasdaq"]},
 {d:"2026-12-09",name:"Broadcom",ticker:"AVGO",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq-100","S&P 500","Nasdaq"]},
 {d:"2026-12-09",name:"Chewy",ticker:"CHWY",time:"BMO",status:"estimated",sector:"Consumer Disc.",idx:["Other"]},
 {d:"2026-12-09",name:"The Campbell's",ticker:"CPB",time:"AMC",status:"estimated",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-12-10",name:"Costco Wholesale",ticker:"COST",time:"AMC",status:"estimated",sector:"Consumer Staples",idx:["Nasdaq-100","S&P 500","Nasdaq"]},
 {d:"2026-12-10",name:"Planet Labs PBC",ticker:"PL",time:"AMC",status:"confirmed",sector:"Industrials",idx:["Other"]},
-{d:"2026-12-14",name:"Oracle",ticker:"ORCL",time:"AMC",status:"estimated",sector:"Technology",idx:["S&P 500"]},
+{d:"2026-12-14",name:"Oracle",ticker:"ORCL",time:"AMC",status:"confirmed",sector:"Technology",idx:["S&P 500"]},
+{d:"2026-12-14",name:"Richtech Robotics",ticker:"RR",time:"AMC",status:"estimated",sector:"Industrials",idx:["Nasdaq","Other"]},
 {d:"2026-12-15",name:"Nordson",ticker:"NDSN",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq"]},
 {d:"2026-12-16",name:"Lennar",ticker:"LEN",time:"AMC",status:"confirmed",sector:"Consumer Disc.",idx:["Other"]},
 {d:"2026-12-17",name:"Accenture",ticker:"ACN",time:"BMO",status:"estimated",sector:"Technology",idx:["Other"]},
@@ -1015,7 +1015,7 @@ const EARNINGS = [
 {d:"2026-12-17",name:"Micron Technology",ticker:"MU",time:"AMC",status:"confirmed",sector:"Technology",idx:["Nasdaq-100","S&P 500","Nasdaq"]},
 {d:"2026-12-17",name:"Nike",ticker:"NKE",time:"AMC",status:"confirmed",sector:"Consumer Disc.",idx:["Dow 30","S&P 500"]},
 {d:"2026-12-18",name:"Carnival Corporation",ticker:"CCL",time:"BMO",status:"estimated",sector:"Consumer Disc.",idx:["Other"]},
-{d:"2026-12-18",name:"Paychex",ticker:"PAYX",time:"BMO",status:"estimated",sector:"Industrials",idx:["Nasdaq-100","S&P 500","Nasdaq"]}
+{d:"2026-12-22",name:"Paychex",ticker:"PAYX",time:"BMO",status:"confirmed",sector:"Industrials",idx:["Nasdaq-100","S&P 500","Nasdaq"]}
 ];
 const SECTOR_COLOR={"Technology":"#5b8cff","Financials":"#22c55e","Health Care":"#ec6a9c","Consumer Disc.":"#f5933a","Consumer Staples":"#36c2cf","Communication Svcs":"#a78bfa","Industrials":"#9aa6c4","Energy":"#e0b341","Utilities":"#62b6a8","Materials":"#c98be0","Real Estate":"#e07b7b"};
 const LOGO=t=>`https://g.foolcdn.com/art/companylogos/mark/${t.replace('.','-')}.png`;
